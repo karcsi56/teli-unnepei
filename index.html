@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Téli Ünnepek</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --santa: #ef4444;
+      --xmas: #22c55e;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .choice-card.mikulas:hover {
+      border-color: var(--santa);
+    }
+
+    .choice-card.karacsony:hover {
+      border-color: var(--xmas);
+    }
+
+    .emoji-badge {
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .greeting-box {
+      margin: 24px auto 32px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      max-width: 600px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .greeting-box strong {
+      color: var(--gold);
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Nyitóoldal -->
+    <section id="home-view" class="view active" aria-label="Nyitóoldal">
+      <h1>❄️ Téli Ünnepek</h1>
+      <p class="subtitle">Válassz egy ünnepi témát a folytatáshoz!</p>
+
+      <div class="choices">
+        <button class="choice-card mikulas" type="button" onclick="openView('mikulas-view')">
+          <span class="emoji-badge" role="img" aria-label="Mikulás">🎅</span>
+          <span class="card-title">Mikulás</span>
+          <span class="card-desc">Csizmák, szán és decemberi meglepetések</span>
+        </button>
+
+        <button class="choice-card karacsony" type="button" onclick="openView('karacsony-view')">
+          <span class="emoji-badge" role="img" aria-label="Karácsonyi fenyő">🎄</span>
+          <span class="card-title">Karácsony</span>
+          <span class="card-desc">Fények, melegség és ünnepi béke</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Mikulás oldal -->
+    <section id="mikulas-view" class="view" aria-label="Mikulás">
+      <div class="emoji-badge" role="img" aria-label="Mikulás">🎅🛷</div>
+      <h1>Boldog Mikulást!</h1>
+      <div class="greeting-box">
+        <strong>Ünnepi üdvözlet</strong>
+        Kívánom, hogy a csizmád tele legyen apró örömökkel, finomságokkal és jókedvvel! Legyen a téli időszak vidám, pihentető és tele meglepetésekkel.
+      </div>
+      <button class="back-btn" type="button" onclick="openView('home-view')">
+        ← Vissza a főoldalra
+      </button>
+    </section>
+
+    <!-- Karácsony oldal -->
+    <section id="karacsony-view" class="view" aria-label="Karácsony">
+      <div class="emoji-badge" role="img" aria-label="Karácsonyi díszek">🎄✨</div>
+      <h1>Békés, Boldog Karácsonyt!</h1>
+      <div class="greeting-box">
+        <strong>Ünnepi üdvözlet</strong>
+        Meghitt, szeretetteljes ünnepeket és sikerekben gazdag új évet kívánok! Tölts sok szép pillanatot a szeretteid körében.
+      </div>
+      <button class="back-btn" type="button" onclick="openView('home-view')">
+        ← Vissza a főoldalra
+      </button>
+    </section>
+  </main>
+
+  <script>
+    function openView(viewId) {
+      document.querySelectorAll(".view").forEach((el) => {
+        el.classList.remove("active");
+      });
+      const target = document.getElementById(viewId);
+      if (target) {
+        target.classList.add("active");
+      }
+    }
+
+    const flakeCount = 24;
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${12 + Math.random() * 14}px`;
+      flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 5}s`;
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
